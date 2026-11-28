@@ -1,0 +1,60 @@
+name: Update profile banners
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # every day, 03:17 UTC
+  workflow_dispatch:             # "Run workflow" button
+  push:
+    branches: [main]
+    paths:
+      - "stack.config.json"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (shrinks the centerpiece image)
+        run: pip install pillow
+
+      - name: Fetch repo languages, tools + stats
+        env:
+          GH_USER: giiibbbs
+          # PROFILE_TOKEN = personal access token (includes private repos).
+          # If it is not set, the public GITHUB_TOKEN is used (public repos only).
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_data.py
+
+      - name: Build stack.svg and header.svg
+        run: |
+          python scripts/generate_stack.py stack.svg
+          python scripts/build_header.py header.svg
+
+      - name: Commit if anything changed
+        run: |
+          rm -f scripts/data.json
+          git config user.name  "Gabriel Gabiliño"
+          git config user.email "aig.builders.ph@gmail.com"
+          git add stack.svg header.svg
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: refresh stack + stats"
+            git push
+          fi
