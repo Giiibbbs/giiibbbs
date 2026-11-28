@@ -82,10 +82,11 @@ CX = W / 2
 PITCH, TILE = 78, 48
 BX, BY = CX - BW / 2, 62                         # centerpiece box
 MID = BY + BH / 2 + 30
-H = int(BY + BH + 100)
+H = int(BY + BH + 74)
 HL = (BX + HANDS["left"][0] * BW, BY + HANDS["left"][1] * BH)
 HR = (BX + HANDS["right"][0] * BW, BY + HANDS["right"][1] * BH)
 rnd = random.Random(11)
+ANIM = CFG.get("animated", False)   # False = fully static banner (no motion, no background effects)
 
 
 def positions(n, side):
@@ -165,8 +166,11 @@ def tile_strands(items, pts, hand, side):
         tx = x + (TILE / 2 + 1 if side == "L" else -(TILE / 2 + 1))
         ghost = it.get("ghost")
         p0 = pathd(hand, (tx, y), side)
-        strand.append(f'<path class="base" stroke-width="4.4" d="{p0}"/>')
+        strand.append(f'<path class="base" stroke-width="4.4" {"" if ANIM else "style=\'opacity:.22\' "}d="{p0}"/>')
         if ghost:
+            continue
+        if not ANIM:   # static: one soft glow line + one thin bright line, no motion
+            strand.append(f'<path fill="none" stroke="{GREEN}" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round" d="{p0}"/>')
             continue
         p1 = pathd(hand, (tx, y), side, dy=-5)
         p2 = pathd(hand, (tx, y), side, dy=6, bend=3)
@@ -187,8 +191,9 @@ def ambient_strands(hand, side):
             ambient.append(f'<path class="aflow" stroke-width="1" stroke-dasharray="3 61" style="animation-delay:-{rnd.uniform(0, 5):.1f}s" d="{p}"/>')
 
 
-ambient_strands(HL, "L")
-ambient_strands(HR, "R")
+if ANIM:
+    ambient_strands(HL, "L")
+    ambient_strands(HR, "R")
 tile_strands(L, PL, HL, "L")
 tile_strands(R, PR, HR, "R")
 
@@ -197,7 +202,7 @@ def tile(it, x, y, k):
     ghost = it.get("ghost")
     stroke = "#1B3326" if ghost else "#1F4A35"
     dash = ' stroke-dasharray="3 4"' if ghost else ""
-    g = [f'<g class="tile" style="animation-delay:-{(k * 0.53) % 3.4:.2f}s">',
+    g = [(f'<g class="tile" style="animation-delay:-{(k * 0.53) % 3.4:.2f}s">' if ANIM else "<g>"),
          f'<rect x="{x - TILE / 2 - 3:.1f}" y="{y - TILE / 2 - 3:.1f}" width="{TILE + 6}" height="{TILE + 6}" rx="14" fill="none" stroke="{GOLD}" stroke-opacity="{.12 if ghost else .38}" stroke-width=".8"/>',
          f'<rect x="{x - TILE / 2:.1f}" y="{y - TILE / 2:.1f}" width="{TILE}" height="{TILE}" rx="11" fill="#0E1913" stroke="{stroke}" stroke-width="1.3"{dash}/>']
     if it["slug"]:
@@ -337,7 +342,7 @@ def fire(p, seed):
     return "".join(out)
 
 
-orbs = fire(HL, 3) + fire(HR, 8) + orb(HL, 0) + orb(HR, 1.6)
+orbs = (fire(HL, 3) + fire(HR, 8) + orb(HL, 0) + orb(HR, 1.6)) if ANIM else ""
 
 # rings + particles
 rings = (f'<g><circle class="ring" cx="{CX}" cy="{MID}" r="{BH * .5 + 52:.0f}" fill="none" stroke="{GOLD}" stroke-opacity=".22" stroke-dasharray="2 9"/>'
@@ -368,20 +373,18 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
 <style>{css}</style>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{BG}" stroke="#16251D"/>
 {bgimg}
-<ellipse cx="{CX}" cy="{MID}" rx="360" ry="{BH * .62:.0f}" fill="url(#glow)"/>
-{rings}
+{('<ellipse cx="%s" cy="%s" rx="360" ry="%d" fill="url(#glow)"/>' % (CX, MID, BH * .62)) if ANIM else ''}
+{rings if ANIM else ''}
 {''.join(ambient)}
 <rect x=".5" y=".5" width="{W - 1}" height="34" rx="12" fill="#0B120E"/><rect x=".5" y="22" width="{W - 1}" height="13" fill="#0B120E"/>
 <circle cx="22" cy="18" r="5.5" fill="#C0453F"/><circle cx="42" cy="18" r="5.5" fill="#C99A2E"/><circle cx="62" cy="18" r="5.5" fill="#2FA84F"/>
 <text x="{CX}" y="22" text-anchor="middle" font-size="12" fill="{MUTE}">{prompt}</text>
 {''.join(strand)}
 {center}
-{''.join(pulses)}
+{''.join(pulses) if ANIM else ''}
 {orbs}
 {tiles}
-{''.join(parts)}
-<line x1="40" y1="{H - 40}" x2="{W - 40}" y2="{H - 40}" stroke="{GOLD}" stroke-opacity=".25"/>
-<text x="{CX}" y="{H - 18}" text-anchor="middle" font-size="11" fill="{MUTE}">{escape(foot)}</text>
+{''.join(parts) if ANIM else ''}
 </svg>"""
 open(OUT, "w", encoding="utf-8").write(svg)
 print("wrote", OUT, len(svg), "bytes;", nl, "langs,", nt, "tools; H =", H)
