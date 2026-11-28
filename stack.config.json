@@ -4,16 +4,16 @@
   },
   "center": {
     "file": "assets/center.png",
-    "width": 410,
-    "height": 473,
+    "width": 460,
+    "height": 440,
     "hands": {
       "left": [
-        0.14,
-        0.39
+        0.18,
+        0.552
       ],
       "right": [
-        0.85,
-        0.415
+        0.824,
+        0.552
       ]
     },
     "fade_edges": false
@@ -31,5 +31,6 @@
   "exclude_repos": [],
   "max_tools": 6,
   "tools_hide": [],
-  "tools_extra": []
+  "tools_extra": [],
+  "animated": false
 }
