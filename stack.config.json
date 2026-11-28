@@ -1,0 +1,35 @@
+{
+  "header": {
+    "prompt": "giiibbbs@github: ~$ ./underverse --sync"
+  },
+  "center": {
+    "file": "assets/center.png",
+    "width": 410,
+    "height": 473,
+    "hands": {
+      "left": [
+        0.14,
+        0.39
+      ],
+      "right": [
+        0.85,
+        0.415
+      ]
+    },
+    "fade_edges": false
+  },
+  "max_languages": 6,
+  "min_percent": 1.0,
+  "hide_languages": [
+    "Makefile",
+    "Batchfile",
+    "Dockerfile",
+    "Roff",
+    "TeX",
+    "Shell"
+  ],
+  "exclude_repos": [],
+  "max_tools": 6,
+  "tools_hide": [],
+  "tools_extra": []
+}
