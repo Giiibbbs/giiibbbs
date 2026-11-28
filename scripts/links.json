@@ -1,0 +1,51 @@
+[
+  {
+    "id": "github",
+    "icon": "github",
+    "label": "GITHUB",
+    "value": "GIIIBBBS",
+    "url": "https://github.com/giiibbbs",
+    "color": "#2B3137"
+  },
+  {
+    "id": "linkedin",
+    "icon": null,
+    "glyph": "in",
+    "label": "LINKEDIN",
+    "value": "GABRIEL GABILIÑO",
+    "url": "https://www.linkedin.com/in/gabili%C3%B1o-gabriel-d-048949389",
+    "color": "#0A66C2"
+  },
+  {
+    "id": "email",
+    "icon": "gmail",
+    "label": "EMAIL",
+    "value": "GABBYGABILINO20@GMAIL.COM",
+    "url": "mailto:gabbygabilino20@gmail.com",
+    "color": "#EA4335"
+  },
+  {
+    "id": "instagram",
+    "icon": "instagram",
+    "label": "INSTAGRAM",
+    "value": "@GIIIBBBS",
+    "url": "https://www.instagram.com/giiibbbs/",
+    "color": "#E4405F"
+  },
+  {
+    "id": "facebook",
+    "icon": "facebook",
+    "label": "FACEBOOK",
+    "value": "GABRIEL GABILIÑO",
+    "url": "https://www.facebook.com/profile.php?id=100011477014364",
+    "color": "#1877F2"
+  },
+  {
+    "id": "tryhackme",
+    "icon": "tryhackme",
+    "label": "TRYHACKME",
+    "value": "GABBYGABILINO20",
+    "url": "https://tryhackme.com/p/gabbygabilino20",
+    "color": "#2A3A5C"
+  }
+]
