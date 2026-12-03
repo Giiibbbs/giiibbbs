@@ -114,11 +114,14 @@ def detect_tools(repo):
 def contributions():
     if not TOKEN:
         return None
-    q = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
-      totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+    q = """query($u:String!){user(login:$u){contributionsCollection{
+      totalCommitContributions totalPullRequestContributions totalIssueContributions
+      totalRepositoriesWithContributedCommits
+      contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
     try:
         d = api("https://api.github.com/graphql", json.dumps({"query": q, "variables": {"u": USER}}).encode())
-        cal = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        cc = d["data"]["user"]["contributionsCollection"]
+        cal = cc["contributionCalendar"]
     except Exception as e:
         print("graphql failed:", e, file=sys.stderr)
         return None
@@ -126,17 +129,28 @@ def contributions():
     days = sorted((x["date"], x["contributionCount"]) for w in cal["weeks"] for x in w["contributionDays"])
     days = [x for x in days if x[0] <= today]
     best = run = 0
-    for _, c in days:
+    best_end = None
+    for dt, c in days:
         run = run + 1 if c else 0
-        best = max(best, run)
+        if run > best:
+            best, best_end = run, dt
     cur = 0
-    for i, (_, c) in enumerate(reversed(days)):
+    cur_end = None
+    for i, (dt, c) in enumerate(reversed(days)):
         if c:
             cur += 1
+            cur_end = cur_end or dt
         elif i:
             break
+    def back(end, n):
+        return (datetime.date.fromisoformat(end) - datetime.timedelta(days=n - 1)).isoformat() if end and n else None
     return {"contributions": cal["totalContributions"], "active_days": sum(1 for _, c in days if c),
-            "streak": f"{cur}d", "best_streak": f"{best}d"}
+            "streak": f"{cur}d", "best_streak": f"{best}d",
+            "streak_days": cur, "best_streak_days": best,
+            "streak_range": [back(cur_end, cur), cur_end], "best_streak_range": [back(best_end, best), best_end],
+            "since": days[0][0] if days else None,
+            "commits": cc["totalCommitContributions"], "prs": cc["totalPullRequestContributions"],
+            "issues": cc["totalIssueContributions"], "contributed_to": cc["totalRepositoriesWithContributedCommits"]}
 
 
 def main():
