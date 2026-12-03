@@ -41,17 +41,18 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/fetch_data.py
 
-      - name: Build stack.svg and header.svg
+      - name: Build stack.svg, header.svg and stats.svg
         run: |
           python scripts/generate_stack.py stack.svg
           python scripts/build_header.py header.svg
+          python scripts/generate_stats.py stats.svg
 
       - name: Commit if anything changed
         run: |
           rm -f scripts/data.json
           git config user.name  "Gabriel Gabiliño"
           git config user.email "aig.builders.ph@gmail.com"
-          git add stack.svg header.svg
+          git add stack.svg header.svg stats.svg
           if git diff --cached --quiet; then
             echo "No changes."
           else
