@@ -13,10 +13,10 @@
 <text x="386" y="82" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">1</text>
 <line x1="34" y1="93" x2="386" y2="93" stroke="#1B2822"/>
 <text x="34" y="116" font-size="14" fill="#7E9186" class="m">Total Commits (12 mo)</text>
-<text x="386" y="116" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">357</text>
+<text x="386" y="116" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">361</text>
 <line x1="34" y1="127" x2="386" y2="127" stroke="#1B2822"/>
 <text x="34" y="150" font-size="14" fill="#7E9186" class="m">Total PRs (12 mo)</text>
-<text x="386" y="150" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">6</text>
+<text x="386" y="150" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">7</text>
 <line x1="34" y1="161" x2="386" y2="161" stroke="#1B2822"/>
 <text x="34" y="184" font-size="14" fill="#7E9186" class="m">Total Issues (12 mo)</text>
 <text x="386" y="184" text-anchor="end" font-size="15" font-weight="700" fill="#00FF9C" class="m">0</text>
@@ -33,17 +33,17 @@
 <circle cx="38" cy="17" r="5.5" fill="#FFBD2E" opacity=".85"/>
 <circle cx="56" cy="17" r="5.5" fill="#27C93F" opacity=".85"/>
 <text x="222.0" y="21" text-anchor="middle" font-size="11.5" fill="#7E9186" class="m">giiibbbs@github: ~$ ./streak</text>
-<text x="74.0" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#E3F1EA" class="m">378</text>
+<text x="74.0" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#E3F1EA" class="m">383</text>
 <text x="74.0" y="156" text-anchor="middle" font-size="12" fill="#00FF9C" class="m">Contributions</text>
 <text x="74.0" y="176" text-anchor="middle" font-size="10.5" fill="#7E9186" class="m">Dec 7 - Present</text>
 <circle cx="222.0" cy="120" r="40" fill="none" stroke="#1B2822" stroke-width="6"/>
 <circle cx="222.0" cy="120" r="40" fill="none" stroke="#00FF9C" stroke-width="6" stroke-linecap="round" stroke-dasharray="251.3 251.3" transform="rotate(-90 222.0 120)"/>
-<text x="222.0" y="130" text-anchor="middle" font-size="28" font-weight="700" fill="#00FF9C" class="m">8</text>
+<text x="222.0" y="130" text-anchor="middle" font-size="28" font-weight="700" fill="#00FF9C" class="m">9</text>
 <text x="222.0" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#C9A24B" class="m">Current Streak</text>
-<text x="222.0" y="194" text-anchor="middle" font-size="10.5" fill="#7E9186" class="m">Dec 3 - Dec 10</text>
-<text x="370.0" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#E3F1EA" class="m">8</text>
+<text x="222.0" y="194" text-anchor="middle" font-size="10.5" fill="#7E9186" class="m">Dec 3 - Dec 11</text>
+<text x="370.0" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#E3F1EA" class="m">9</text>
 <text x="370.0" y="156" text-anchor="middle" font-size="12" fill="#00FF9C" class="m">Longest Streak</text>
-<text x="370.0" y="176" text-anchor="middle" font-size="10.5" fill="#7E9186" class="m">Dec 3 - Dec 10</text>
+<text x="370.0" y="176" text-anchor="middle" font-size="10.5" fill="#7E9186" class="m">Dec 3 - Dec 11</text>
 <line x1="148.0" y1="64" x2="148.0" y2="226" stroke="#1B2822"/>
 <line x1="296.0" y1="64" x2="296.0" y2="226" stroke="#1B2822"/>
 </g>
